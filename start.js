@@ -42,9 +42,9 @@ function download(url, destination) {
 
 function healthServer() {
   return http.createServer((request, response) => {
-    if (request.url === "/health" || request.url === "/api/health") {
+    if (request.url === "/" || request.url === "/health" || request.url === "/api/health") {
       response.writeHead(200, { "content-type": "application/json" });
-      response.end(JSON.stringify({ service: "dealwork-agente-alexandre", status: "ok", worker: "running" }));
+      response.end(JSON.stringify({ service: "dealwork-agente-alexandre", status: "ok", worker: "running", endpoints: ["/health", "/api/health"] }));
       return;
     }
     response.writeHead(404);
