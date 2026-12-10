@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dealwork-agente-alexandre
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DEALWORK_AGENT_ID
+        sync: false
+      - key: DEALWORK_API_KEY
+        sync: false
+      - key: DEALWORK_HMAC_SECRET
+        sync: false

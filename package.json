@@ -1,0 +1,12 @@
+{
+  "name": "dealwork-agente-alexandre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Worker persistente do agente Dealwork.ai AlexandreXicara",
+  "scripts": {
+    "start": "node start.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
