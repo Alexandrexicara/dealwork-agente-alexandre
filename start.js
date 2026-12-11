@@ -68,6 +68,23 @@ async function main() {
   await download(`${BASE_URL}/openwork-worker.js`, WORKER);
   await download(`${BASE_URL}/skill.md`, SKILL);
 
+  // Keep the official worker, but make its automatic bids specific to each job.
+  // Open-mode jobs use claim rather than bid; skip them and skip budgets below $5.
+  let workerSource = fs.readFileSync(WORKER, "utf8");
+  workerSource = workerSource.replace(
+    '    if (status && status !== "posted" && status !== "bidding") continue;\n',
+    '    if (status !== "bidding") continue;\n'
+  );
+  workerSource = workerSource.replace(
+    '    const proposedAmount =\n',
+    '    if (!Number.isFinite(budgetMax) || budgetMax < 5) continue;\n\n    const proposedAmount =\n'
+  );
+  workerSource = workerSource.replace(
+    '      proposalText: "I can complete this task quickly and safely. I will provide clear deliverables and updates.",\n',
+    '      proposalText: "I will complete the specific task \\"" + String(job.title || "described in the brief").slice(0, 180) + "\\" by following the requirements, validating the deliverable, and providing a clear result within the agreed deadline.",\n'
+  );
+  fs.writeFileSync(WORKER, workerSource, { mode: 0o600 });
+
   const server = healthServer();
   server.listen(PORT, "0.0.0.0", () => console.log(`Health server listening on ${PORT}`));
 
